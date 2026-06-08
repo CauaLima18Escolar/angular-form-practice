@@ -1,0 +1,43 @@
+<main class="container">
+    <h2 class="text-center">Adicionar Contato</h2>
+    <form [formGroup]="addContactForm" ]>
+        <fieldset class="form-group mb-4">
+            <label class="form-label" for="name">Nome</label>
+            <input class="form-control" type="text" name="name" id="name" placeholder="Nome do contato"
+                formControlName="name">
+        </fieldset>
+
+        <div class="row">
+            <fieldset class="form-group mb-4 col">
+                <label class="form-label" for="tel">Telefone</label>
+                <input class="form-control" type="text" name="tel" id="tel" placeholder="Ex: (84) 12345-6789"
+                    formControlName="tel">
+            </fieldset>
+
+            <fieldset class="form-group mb-4 col">
+                <label class="form-label" for="email">E-mail</label>
+                <input class="form-control" type="email" name="email" id="email" placeholder="Ex: example@domain.com"
+                    formControlName="email">
+            </fieldset>
+        </div>
+
+        <fieldset class="form-group mb-4">
+            <label class="form-label" for="birth">Aniversário</label>
+            <input class="form-control" type="date" name="birth" id="birth" formControlName="birth">
+        </fieldset>
+
+        <fieldset class="form-group mb-4">
+            <label class="form-label" for="contactType">Relação</label>
+            <select class="form-select" name="contactType" id="contactType" formControlName="contactType">
+                <option selected value="">Selecione</option>
+                <option value="FRIEND">Amigo(a)</option>
+                <option value="FAMILY">Família</option>
+                <option value="IFRN">Instituto Federal (RN)</option>
+                <option value="WORK">Trabalho</option>
+                <option value="OTHER">Outro</option>
+            </select>
+        </fieldset>
+
+        <input class="btn btn-primary" type="button" value="Registrar Contato" [disabled]="addContactForm.invalid">
+    </form>
+</main>
