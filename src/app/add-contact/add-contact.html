@@ -1,4 +1,4 @@
-<main class="container">
+<main class="container mt-5">
     <h2 class="text-center">Adicionar Contato</h2>
     <form [formGroup]="addContactForm" ]>
         <fieldset class="form-group mb-4">
@@ -38,6 +38,6 @@
             </select>
         </fieldset>
 
-        <input class="btn btn-primary" type="button" value="Registrar Contato" [disabled]="addContactForm.invalid">
+        <input class="btn btn-primary" type="button" value="Registrar Contato" (click)="saveContact()" [disabled]="addContactForm.invalid">
     </form>
 </main>

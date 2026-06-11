@@ -18,7 +18,7 @@ class Contact {
         this.tel = tel
         this.email = email
         this.birth = birth
-        this.type = type
+        this.type = ContactType[type as keyof typeof ContactType]
     }
 }
 
