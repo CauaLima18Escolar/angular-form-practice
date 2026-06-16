@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import Contact from '../../model/Contact';
+import { Component, inject, WritableSignal } from '@angular/core';
+import Contact from '../model/Contact';
+import { ContactService } from '../service/contact-service';
 
 @Component({
   selector: 'app-view-contacts',
@@ -8,15 +9,14 @@ import Contact from '../../model/Contact';
   styleUrl: './view-contacts.scss',
 })
 export class ViewContacts {
-  protected contacts: Contact[] = [];
+  private contactService = inject(ContactService); 
+  private contacts: WritableSignal<Contact[]>;
 
-  ngOnInit(): void {
-    this.loadContacts();
+  constructor() {
+    this.contacts = this.contactService.getContactsSignal();
   }
 
-  private loadContacts(): void {
-    this.contacts = JSON.parse(
-      localStorage.getItem('contacts') ?? '[]'
-    );
+  public getContacts(): Contact[] {
+    return this.contacts();
   }
 }

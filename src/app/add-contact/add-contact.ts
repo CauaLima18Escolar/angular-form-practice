@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import Contact from '../../model/Contact';
+import Contact from '../model/Contact';
+import { ContactService } from '../service/contact-service';
 
 @Component({
   selector: 'app-add-contact',
@@ -11,6 +12,7 @@ import Contact from '../../model/Contact';
 export class AddContact {
   private formBuilder = inject(FormBuilder);
   protected addContactForm: FormGroup;
+  private contactService = inject(ContactService); 
 
   constructor() {
     this.addContactForm = this.formBuilder.group({
@@ -31,17 +33,7 @@ export class AddContact {
       this.addContactForm.value.contactType
     );
 
-    const contacts: Contact[] = JSON.parse(
-      localStorage.getItem("contacts") || "[]"
-    );
-
-    contacts.push(contact);
-
-    localStorage.setItem(
-      "contacts",
-      JSON.stringify(contacts)
-    );
-
+    this.contactService.add(contact);
     this.addContactForm.reset();
   }
 }
