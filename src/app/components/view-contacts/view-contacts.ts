@@ -1,6 +1,6 @@
 import { Component, inject, WritableSignal } from '@angular/core';
-import Contact from '../model/Contact';
-import { ContactService } from '../service/contact-service';
+import Contact from '../../model/Contact';
+import { ContactService } from '../../service/contact-service';
 
 @Component({
   selector: 'app-view-contacts',
@@ -18,5 +18,9 @@ export class ViewContacts {
 
   public getContacts(): Contact[] {
     return this.contacts();
+  }
+
+  public getService() {
+    return this.contactService
   }
 }

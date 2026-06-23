@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import Contact from '../model/Contact';
-import { ContactService } from '../service/contact-service';
+import Contact from '../../model/Contact';
+import { ContactService } from '../../service/contact-service';
 
 @Component({
   selector: 'app-add-contact',

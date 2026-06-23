@@ -1,5 +1,5 @@
-<main class="container mt-5">
-    <h2 class="bg-primary p-2 rounded text-white text-center mb-2">Minha Agenda</h2>
+<main class="container mt-2">
+    <h2 class="bg-primary p-2 rounded text-white text-center mb-2">Contatos Favoritados</h2>
     <section class="px-4" style="max-height: 340px; overflow-y: auto;">
         @for (contact of getContacts(); track contact.email) {
             <article class="d-flex align-items-center justify-content-between border-bottom py-4">
@@ -18,8 +18,10 @@
                     </div>
                 </header>
 
-                <footer class="bg-success px-4 py-2 rounded text-white">
-                    <span aria-label="Tipo de contato">{{ contact.type }}</span>
+                <footer>
+                    <div class="text-center bg-success px-4 py-2 rounded text-white">
+                        <span aria-label="Tipo de contato">{{ contact.type }}</span>
+                    </div>
                 </footer>
             </article>
         }
