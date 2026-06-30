@@ -73,6 +73,30 @@ export class ContactService {
         return false
     }
 
+    updateFavorite(email: string) {
+        const contacts = this.getLocalStorageObject();
+        const contact = this.getOne(email);
+
+        if (contact == null) {
+            alert("Não existe nenhum contato relacionado a esse email.");
+            return false
+        }
+
+
+        contact.favorited = !contact.favorited
+        
+        const index = contacts.findIndex((ct) => ct.email == email)
+        contacts.splice(index, 1);
+
+        contacts.push(contact);
+        localStorage.setItem(this.CONTACTS_KEY, JSON.stringify(contacts));
+        this.contacts.set(contacts);
+
+        window.location.reload();
+        return true
+    }
+
+
     update(email: string, c: Contact): boolean {
         const contacts = this.getLocalStorageObject();
 

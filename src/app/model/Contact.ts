@@ -22,6 +22,15 @@ class Contact {
         this.type = ContactType[type as keyof typeof ContactType]
         this.favorited = favorited ?? false
     }
+
+    public setFavorited(bool: boolean) {
+        this.favorited = bool;
+        return this
+    }
+
+    public getFavorited() {
+        return this.favorited
+    }
 }
 
 export default Contact;

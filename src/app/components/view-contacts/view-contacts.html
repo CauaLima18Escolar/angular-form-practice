@@ -20,7 +20,7 @@
 
                 <footer>
                     <button (click)="getService().remove(contact.email)">Remover</button>
-                    <button>Favoritar</button>
+                    <button (click)="getService().updateFavorite(contact.email)">Favoritar</button>
                     <div class="text-center bg-success px-4 py-2 rounded text-white">
                         <span aria-label="Tipo de contato">{{ contact.type }}</span>
                     </div>
